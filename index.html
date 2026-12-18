@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranavi Makkapati</title>
+<meta name="description" content="Pranavi Makkapati, Product Manager. Case studies in unified search, observability, AI matching and revenue analysis, with the problems, decisions and results behind each.">
+<meta property="og:title" content="Pranavi Makkapati, Product Manager">
+<meta property="og:description" content="Case studies in unified search, observability, AI matching and revenue analysis.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: an editorial case-study portfolio. One reading column, every case study in the same order (problem, approach, what shipped, impact), each number shown once in its impact row. */
+:root {
+  --bg: #F4F5F2;
+  --surface: #FFFFFF;
+  --ink: #15181C;
+  --muted: #5A616B;
+  --rule: #DADDD6;
+  --accent: #2847C4;
+  --accent-soft: #E6EBFB;
+  --warn: #B8432F;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111317; --surface: #181B20; --ink: #E7E9EC; --muted: #9AA1AC; --rule: #2C3038;
+    --accent: #8EA4FF; --accent-soft: #1F2640; --warn: #F08A74; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111317; --surface: #181B20; --ink: #E7E9EC; --muted: #9AA1AC; --rule: #2C3038;
+  --accent: #8EA4FF; --accent-soft: #1F2640; --warn: #F08A74; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3, h4 { text-wrap: balance; margin: 0; font-weight: 400; }
+p { margin: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Nav */
+.nav { border-bottom: 1px solid var(--rule); background: var(--bg); }
+.nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
+.nav .name { font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none; }
+.nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; font-size: 14.5px; flex-wrap: wrap; align-items: center; }
+.nav a { color: var(--ink); text-decoration: none; }
+.nav a:hover { color: var(--accent); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; font-size: 15px; font-weight: 500; padding: 11px 20px; border-radius: 999px; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* Hero */
+.hero .wrap { padding-top: 80px; padding-bottom: 72px; }
+.hero .eyebrow { color: var(--accent); }
+.hero h1 { font-family: var(--font-display); font-size: clamp(56px, 8.5vw, 104px); line-height: .95; letter-spacing: -.01em; margin-top: 16px; }
+.hero .headline { font-family: var(--font-display); font-size: clamp(26px, 3.2vw, 36px); line-height: 1.2; margin-top: 22px; max-width: 24em; }
+.hero .lede { margin-top: 18px; font-size: 18px; color: var(--muted); max-width: 40em; }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; align-items: center; }
+.ctas .addr { font-size: 14px; color: var(--muted); margin-left: 6px; }
+.creds { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 56px; border-top: 1px solid var(--rule); }
+.creds div { padding: 20px 20px 0 0; display: grid; gap: 2px; }
+.creds b { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.1; }
+.creds span { font-size: 14px; color: var(--muted); }
+
+/* Sections */
+.section { border-top: 1px solid var(--rule); }
+.section-head { padding-top: 72px; display: grid; gap: 10px; max-width: 46em; }
+.section-head h2 { font-family: var(--font-display); font-size: clamp(38px, 5vw, 54px); line-height: 1.05; }
+.section-head p { color: var(--muted); font-size: 17px; }
+
+/* Work index */
+.index { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 36px 0 80px; }
+.index a { display: grid; gap: 10px; align-content: start; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 24px 26px; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+.index a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.index .top { display: flex; justify-content: space-between; gap: 12px; }
+.index .n { color: var(--accent); font-weight: 600; font-size: 13px; }
+.index h3 { font-family: var(--font-display); font-size: 28px; line-height: 1.12; }
+.index .out { color: var(--accent); font-size: 15.5px; font-weight: 500; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-size: 12.5px; background: var(--accent-soft); color: var(--accent); padding: 3px 10px; border-radius: 999px; }
+
+/* Case study */
+.case { padding: 72px 0 88px; border-top: 1px solid var(--rule); }
+.case-head { display: grid; gap: 12px; max-width: 50em; }
+.case-head .n { color: var(--accent); }
+.case-head h3 { font-family: var(--font-display); font-size: clamp(34px, 4.4vw, 50px); line-height: 1.06; }
+.case-head .sum { font-size: 19px; color: var(--muted); max-width: 40em; }
+.meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 30px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.meta div { padding: 14px 18px 14px 0; display: grid; gap: 3px; align-content: start; }
+.meta dt { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.meta dd { margin: 0; font-size: 15px; }
+.glance { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 28px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.glance div { padding: 16px 18px; border-right: 1px solid var(--rule); display: grid; gap: 6px; align-content: start; font-size: 15px; line-height: 1.5; }
+.glance div:last-child { border-right: 0; background: var(--accent-soft); }
+.glance b { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.glance div:last-child b { color: var(--accent); }
+
+.part { margin-top: 52px; }
+.part > h4 { font-family: var(--font-display); font-size: 30px; line-height: 1.15; padding-bottom: 12px; border-bottom: 1px solid var(--rule); margin-bottom: 18px; }
+.part p { max-width: 42em; }
+.part p + p { margin-top: 14px; }
+.part h5 { margin: 26px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+.opt { border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; background: var(--surface); font-size: 15px; display: grid; gap: 6px; align-content: start; }
+.opt .k { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.opt b { font-weight: 600; }
+.opt.chosen { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.opt.chosen .k { color: var(--accent); }
+
+.callout { margin-top: 20px; background: var(--accent-soft); border-radius: 10px; padding: 18px 20px; max-width: 44em; display: grid; gap: 6px; }
+.callout b { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+
+.impact { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.impact div { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 18px 16px; display: grid; gap: 6px; align-content: start; }
+.impact b { font-family: var(--font-display); font-weight: 400; font-size: 32px; line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; }
+.impact span { font-size: 14px; color: var(--muted); line-height: 1.45; }
+.impact-note { margin-top: 16px; color: var(--muted); font-size: 15.5px; max-width: 44em; }
+
+/* Figures */
+figure { margin: 28px 0 0; }
+.fig-box { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 24px 22px 18px; overflow-x: auto; color: var(--ink); }
+.fig-box svg { display: block; width: 100%; height: auto; min-width: 620px; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; max-width: 48em; }
+svg text { font-family: var(--font-body); font-size: 12.5px; fill: currentColor; }
+svg .lbl { font-size: 10.5px; font-weight: 600; letter-spacing: .08em; fill: var(--muted); }
+svg .sub { font-size: 11px; fill: var(--muted); }
+svg .box { fill: var(--bg); stroke: var(--rule); stroke-width: 1.2; }
+svg .box-strong { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+svg .t-accent { fill: var(--accent); font-weight: 600; }
+svg .ln { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+svg .ln-accent { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+svg .dash { stroke: var(--muted); stroke-width: 1.1; fill: none; stroke-dasharray: 4 4; }
+svg .bar { fill: var(--rule); }
+svg .bar-accent { fill: var(--accent); }
+svg .dot-ok { fill: var(--accent); }
+svg .dot-miss { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 3 2; }
+svg .dot-bad { fill: var(--bg); stroke: var(--warn); stroke-width: 1.6; }
+svg .x-bad { stroke: var(--warn); stroke-width: 1.8; }
+svg .arrowhead { fill: var(--muted); }
+svg .arrowhead-accent { fill: var(--accent); }
+svg .grid line { stroke: var(--rule); stroke-width: 1; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rule); background: var(--surface); }
+.shot-pair { display: grid; grid-template-columns: 0.36fr 1fr; gap: 14px; align-items: start; }
+.shot-pair img.phone { border-radius: 22px; }
+
+/* Leadership */
+.quad { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 36px 0 88px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 26px 26px 24px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.card .where { font-size: 13px; font-weight: 600; color: var(--accent); }
+.card h3 { font-family: var(--font-display); font-size: 28px; line-height: 1.12; }
+.card p { font-size: 16px; }
+.card .callout { margin-top: 0; padding: 14px 16px; font-size: 15px; }
+.card .res { border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 4px; font-size: 15px; }
+.card .res b { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Approach */
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+.how > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 24px; display: grid; gap: 10px; align-content: start; }
+.how .step { font-size: 13px; font-weight: 600; color: var(--accent); }
+.how h3 { font-family: var(--font-display); font-size: 27px; line-height: 1.12; }
+.how p { font-size: 15.5px; color: var(--muted); }
+.range-head { margin-top: 64px; display: grid; gap: 8px; max-width: 46em; }
+.range-head h3 { font-family: var(--font-display); font-size: 34px; line-height: 1.1; }
+.range-head p { color: var(--muted); }
+.learned { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 88px; }
+.learned div { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start; }
+.learned b { font-size: 13.5px; font-weight: 600; }
+.learned p { font-size: 14.5px; color: var(--muted); }
+
+/* Values tags */
+.vrow { display: grid; gap: 12px; margin-top: 28px; }
+.principles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.vchip { font: inherit; text-align: left; display: grid; gap: 8px; align-content: start; padding: 16px 16px 18px; border-radius: 12px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; transition: border-color .15s; }
+.vchip .pl { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.vchip .pt { font-family: var(--font-display); font-size: 21px; line-height: 1.2; }
+.vchip:hover { border-color: var(--accent); }
+.vchip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.vchip[aria-pressed="true"] .pl { color: #fff; opacity: .85; }
+.vchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 900px) { .principles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .principles { grid-template-columns: 1fr; } }
+.vwhere { font-size: 15px; color: var(--muted); min-height: 1.6em; }
+.vwhere a { font-weight: 500; }
+.shows { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.shows b { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
+.shows span { color: var(--accent); font-weight: 500; }
+.shows span + span::before { content: "·"; color: var(--muted); margin: 0 6px 0 0; }
+.index a.lit, .card.lit { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* Contact */
+.contact { background: var(--ink); color: var(--bg); }
+.contact .wrap { padding-top: 72px; padding-bottom: 72px; display: flex; justify-content: space-between; align-items: end; gap: 28px; flex-wrap: wrap; }
+.contact h2 { font-family: var(--font-display); font-size: clamp(40px, 6vw, 64px); line-height: 1; max-width: 12em; }
+.contact .links { display: grid; gap: 6px; }
+.contact a { color: var(--bg); font-size: 16px; }
+.contact .sm { font-size: 14px; opacity: .7; }
+
+@media (max-width: 900px) {
+  .index, .quad { grid-template-columns: 1fr; }
+  .meta, .glance, .impact, .creds { grid-template-columns: 1fr 1fr; }
+  .glance div:nth-child(2) { border-right: 0; }
+  .glance div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .how, .learned { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 18px; }
+  .nav ul { gap: 14px; }
+  .meta, .glance, .impact, .creds, .how, .learned, .options, .shot-pair { grid-template-columns: 1fr; }
+  .glance div { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .glance div:last-child { border-bottom: 0; }
+  .shot-pair img.phone { max-width: 280px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .index a { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="name" href="#top">Pranavi Makkapati</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://www.linkedin.com/in/makkapati-pranavi">LinkedIn</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="label eyebrow">Product Manager · Open to relocating anywhere in the US</div>
+    <h1>Pranavi Makkapati</h1>
+    <p class="headline">I take undefined problems from the first customer conversation to a shipped product.</p>
+    <p class="lede">I have 6 years of experience building and owning products across higher-ed software, cybersecurity, legal tech and an AI marketplace: as a product owner at Imanage and Cyware, as the product lead who took The Seed List from zero to one, and now in strategy and operations at Redefined Corp, with an MBA from UNC Kenan-Flagler along the way. My technical background lets me work through the architecture with engineers and the numbers with leadership.</p>
+    <div class="ctas">
+      <a class="btn primary" href="mailto:pranavimakkapati1997@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/makkapati-pranavi">LinkedIn</a>
+      <span class="addr">pranavimakkapati1997@gmail.com</span>
+    </div>
+    <div class="creds">
+      <div><b>6 years</b><span>Building and owning products</span></div>
+      <div><b>6 industries</b><span>Since 2018</span></div>
+      <div><b>MBA '25</b><span>UNC Kenan-Flagler, Forte Fellow</span></div>
+      <div><b>FinOps</b><span>Certified Practitioner</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <p>Four projects, each told from the first sign of the problem to the measured result.</p>
+    </div>
+    <div class="vrow">
+      <div class="label">What I believe · select one to see the stories behind it</div>
+      <div class="principles" role="group" aria-label="Principles">
+        <button class="vchip" type="button" data-v="customer" aria-pressed="false"><span class="pl">Customer obsession</span><span class="pt">I solve the root cause so the same problem doesn't come back.</span></button>
+        <button class="vchip" type="button" data-v="quality" aria-pressed="false"><span class="pl">Excellence and speed</span><span class="pt">I move fast, learn from what fails and keep raising the bar.</span></button>
+        <button class="vchip" type="button" data-v="buyin" aria-pressed="false"><span class="pl">Trust</span><span class="pt">I'd rather show you than ask you to trust me.</span></button>
+        <button class="vchip" type="button" data-v="team" aria-pressed="false"><span class="pl">Teamwork</span><span class="pt">I build teams where people feel safe to disagree and still pull in the same direction.</span></button>
+        <button class="vchip" type="button" data-v="goals" aria-pressed="false"><span class="pl">Mission first</span><span class="pt">If it doesn't move the company forward, it doesn't make the cut.</span></button>
+      </div>
+      <p class="vwhere" id="vwhere" aria-live="polite"></p>
+    </div>
+    <div class="index">
+      <a href="#unified-search" data-values="customer quality" data-title="Unified search across document platforms">
+        <div class="top"><span class="n">01</span><span class="label">Imanage · Legal tech</span></div>
+        <h3>Unified search across document platforms</h3>
+        <p class="out">Document retrieval from 15 minutes to under 1</p>
+        <div class="tags"><span>Customer discovery</span><span>Build vs. buy</span><span>Search architecture</span></div>
+      </a>
+      <a href="#otel" data-values="quality buyin team" data-title="An observability migration that tripled in scope">
+        <div class="top"><span class="n">02</span><span class="label">Imanage · Legal tech</span></div>
+        <h3>An observability migration that tripled in scope</h3>
+        <p class="out">Delivered on the committed date</p>
+        <div class="tags"><span>Team leadership</span><span>Scope trade-offs</span><span>Observability</span></div>
+      </a>
+      <a href="#seed-list" data-values="customer quality" data-title="AI matching for a student–startup marketplace">
+        <div class="top"><span class="n">03</span><span class="label">The Seed List · Nonprofit</span></div>
+        <h3>AI matching for a student–startup marketplace</h3>
+        <p class="out">93% precision and 3x startup partners in 10 months</p>
+        <div class="tags"><span>Zero to one</span><span>AI evals</span><span>Prototyping</span></div>
+      </a>
+      <a href="#arkema" data-values="customer buyin goals" data-title="Finding why revenue fell across scattered data">
+        <div class="top"><span class="n">04</span><span class="label">Arkema · Building materials</span></div>
+        <h3>Finding why revenue fell across scattered data</h3>
+        <p class="out">Contributed to a swing from −2% to +1.5%</p>
+        <div class="tags"><span>Ambiguity</span><span>Data analysis</span><span>Influence</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 Unified search -->
+<article class="case" id="unified-search">
+  <div class="wrap">
+    <div class="case-head">
+      <div class="label n">Case study 01 · Imanage · Legal tech</div>
+      <h3>Unified search across document platforms</h3>
+      <p class="sum">A pattern in the support queue turned into a product decision.</p>
+      <div class="shows"><b>Shows</b><span>Customer obsession</span><span>Excellence and speed</span></div>
+    </div>
+    <dl class="meta">
+      <div><dt>My role</dt><dd>Product Owner, owned it end to end</dd></div>
+      <div><dt>Timeline</dt><dd>2–3 months</dd></div>
+      <div><dt>Reach</dt><dd>All enterprise clients</dd></div>
+      <div><dt>Tech stack</dt><dd>Solr, ZooKeeper, MongoDB, Java, Kubernetes (AKS), Helm, Azure Key Vault, REST APIs, Figma</dd></div>
+    </dl>
+    <div class="glance" aria-label="Case at a glance">
+      <div><b>Problem</b>A 10% CSAT dip and about half of ~50 monthly tickets came from users switching systems to find documents.</div>
+      <div><b>Constraint</b>Every result had to respect each user's access permissions across every source.</div>
+      <div><b>My call</b>Build unified search in-house instead of educating users or bringing in an integrator.</div>
+      <div><b>Result</b>Retrieval time fell from 15 minutes to under 1.</div>
+    </div>
+
+    <section class="part">
+      <h4>The problem</h4>
+      <p>The first signal came from a customer call, where I saw users hit two problems in the same workflow: the document they needed was sometimes stored on another platform, and they were searching for it with the wrong identifier.</p>
+      <p>To find out whether this was one customer's issue or a pattern, I went back through our support tickets. About 25 of our roughly 50 tickets a month came from users switching between systems to find a document, finding a single document took about 15 minutes, and I traced a 10% dip in CSAT to the same friction.</p>
+      <div class="callout"><b>Problem statement</b>Our enterprise legal users had no single place to search for a document across platforms, which cost them about 15 minutes per document, generated about half of our support tickets and pulled CSAT down 10%.</div>
+      <figure>
+        <div class="fig-box">
+          <svg viewBox="0 0 760 290" role="img" aria-label="Before: a user searches one platform, doesn't find the document, switches platforms and searches again, and often files a ticket. After: one unified search queries every platform and checks permissions on every result.">
+            <defs>
+              <marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+              <marker id="ah1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-accent"/></marker>
+            </defs>
+            <text class="lbl" x="0" y="14">BEFORE</text>
+            <rect class="box" x="0" y="34" width="84" height="52" rx="6"/><text x="42" y="64" text-anchor="middle">User</text>
+            <line class="ln" x1="84" y1="60" x2="118" y2="60" marker-end="url(#ah1)"/>
+            <rect class="box" x="120" y="34" width="132" height="52" rx="6"/><text x="186" y="57" text-anchor="middle">Search one</text><text x="186" y="73" text-anchor="middle">platform</text>
+            <line class="ln" x1="252" y1="60" x2="286" y2="60" marker-end="url(#ah1)"/>
+            <rect class="box" x="288" y="34" width="132" height="52" rx="6"/><text x="354" y="57" text-anchor="middle">Document</text><text x="354" y="73" text-anchor="middle">isn't there</text>
+            <line class="ln" x1="420" y1="60" x2="454" y2="60" marker-end="url(#ah1)"/>
+            <rect class="box" x="456" y="34" width="168" height="52" rx="6"/><text x="540" y="57" text-anchor="middle">Switch platforms, search</text><text x="540" y="73" text-anchor="middle">again (wrong identifier)</text>
+            <line class="ln" x1="624" y1="60" x2="658" y2="60" marker-end="url(#ah1)"/>
+            <rect class="box" x="660" y="34" width="100" height="52" rx="6" style="stroke: var(--warn)"/><text x="710" y="57" text-anchor="middle">Support</text><text x="710" y="73" text-anchor="middle">ticket</text>
+            <line class="dash" x1="0" y1="120" x2="760" y2="120"/>
+            <text class="lbl" x="0" y="148">AFTER</text>
+            <rect class="box" x="0" y="196" width="84" height="52" rx="6"/><text x="42" y="226" text-anchor="middle">User</text>
+            <line class="ln-accent" x1="84" y1="222" x2="168" y2="222" marker-end="url(#ah1a)"/>
+            <rect class="box-strong" x="170" y="196" width="140" height="52" rx="6"/><text class="t-accent" x="240" y="226" text-anchor="middle">Unified search</text>
+            <path class="ln-accent" d="M310,212 C340,212 340,186 368,186" marker-end="url(#ah1a)"/>
+            <path class="ln-accent" d="M310,232 C340,232 340,258 368,258" marker-end="url(#ah1a)"/>
+            <text class="lbl" x="300" y="176">QUERIES</text>
+            <rect class="box" x="370" y="164" width="130" height="44" rx="6"/><text x="435" y="190" text-anchor="middle">Platform A</text>
+            <rect class="box" x="370" y="236" width="130" height="44" rx="6"/><text x="435" y="262" text-anchor="middle">Platform B</text>
+            <path class="ln-accent" d="M500,186 C528,186 528,212 556,212" marker-end="url(#ah1a)"/>
+            <path class="ln-accent" d="M500,258 C528,258 528,232 556,232" marker-end="url(#ah1a)"/>
+            <rect class="box" x="558" y="196" width="112" height="52" rx="6"/><text x="614" y="219" text-anchor="middle">Permission</text><text x="614" y="235" text-anchor="middle">check per result</text>
+            <line class="ln-accent" x1="670" y1="222" x2="690" y2="222" marker-end="url(#ah1a)"/>
+            <rect class="box" x="692" y="196" width="68" height="52" rx="6"/><text x="726" y="219" text-anchor="middle">One</text><text x="726" y="235" text-anchor="middle">list</text>
+          </svg>
+        </div>
+        <figcaption>Before, finding a document often meant searching more than one system by hand, and that loop drove about half of monthly tickets. After, one search covers every platform and checks each user's permissions on every result.</figcaption>
+      </figure>
+    </section>
+
+    <section class="part">
+      <h4>How I approached it</h4>
+      <p>I weighed three ways to fix it and chose to build unified search in-house so we kept control over product quality. I prototyped it in Figma before any code was written.</p>
+      <div class="options">
+        <div class="opt"><span class="k">Option A</span><b>Customer education</b><span>Teach users where documents live and which identifier to search with.</span></div>
+        <div class="opt"><span class="k">Option B</span><b>Third-party integrator</b><span>Bring in an outside integrator to connect the platforms.</span></div>
+        <div class="opt chosen"><span class="k">Chosen</span><b>Build in-house</b><span>Keep control over product quality.</span></div>
+      </div>
+    </section>
+
+    <section class="part">
+      <h4>What shipped</h4>
+      <p>Over 2–3 months I owned the delivery of source connectors that authenticate into and crawl each source system, a central Solr index, and a results layer that federates results, removes duplicates, ranks them by relevance and enforces each user's access permissions on every result, with document metadata and connector state kept in MongoDB. It went out to all enterprise clients.</p>
+      <figure>
+        <div class="fig-box">
+          <svg viewBox="0 0 760 230" role="img" aria-label="Architecture: connectors authenticate into and crawl each source system and feed a central Solr index. At query time results are federated, de-duplicated, ranked by relevance and filtered by each user's permissions before one result list reaches the user.">
+            <defs>
+              <marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+              <marker id="ah4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-accent"/></marker>
+            </defs>
+            <text class="lbl" x="0" y="14">SOURCES</text>
+            <rect class="box" x="0" y="40" width="112" height="44" rx="6"/><text x="56" y="66" text-anchor="middle">Platform A</text>
+            <rect class="box" x="0" y="140" width="112" height="44" rx="6"/><text x="56" y="166" text-anchor="middle">Platform B</text>
+            <text class="lbl" x="136" y="14">CONNECTORS</text>
+            <rect class="box" x="136" y="40" width="120" height="44" rx="6"/><text x="196" y="59" text-anchor="middle">Authenticate</text><text x="196" y="75" text-anchor="middle">and crawl</text>
+            <rect class="box" x="136" y="140" width="120" height="44" rx="6"/><text x="196" y="159" text-anchor="middle">Authenticate</text><text x="196" y="175" text-anchor="middle">and crawl</text>
+            <line class="ln" x1="112" y1="62" x2="134" y2="62" marker-end="url(#ah4)"/>
+            <line class="ln" x1="112" y1="162" x2="134" y2="162" marker-end="url(#ah4)"/>
+            <path class="ln" d="M256,62 C276,62 276,100 296,100" marker-end="url(#ah4)"/>
+            <path class="ln" d="M256,162 C276,162 276,124 296,124" marker-end="url(#ah4)"/>
+            <text class="lbl" x="298" y="14">INDEX</text>
+            <rect class="box" x="298" y="86" width="112" height="52" rx="6"/><text x="354" y="108" text-anchor="middle">Central</text><text x="354" y="124" text-anchor="middle">Solr index</text>
+            <line class="ln-accent" x1="410" y1="112" x2="440" y2="112" marker-end="url(#ah4a)"/>
+            <text class="lbl" x="442" y="14">AT QUERY TIME</text>
+            <rect class="dash" x="442" y="26" width="168" height="196" rx="8"/>
+            <rect class="box" x="454" y="38" width="144" height="34" rx="5"/><text x="526" y="60" text-anchor="middle">Federate results</text>
+            <rect class="box" x="454" y="84" width="144" height="34" rx="5"/><text x="526" y="106" text-anchor="middle">Remove duplicates</text>
+            <rect class="box" x="454" y="130" width="144" height="34" rx="5"/><text x="526" y="152" text-anchor="middle">Rank by relevance</text>
+            <rect class="box-strong" x="454" y="176" width="144" height="34" rx="5"/><text class="t-accent" x="526" y="198" text-anchor="middle">Filter by permissions</text>
+            <line class="ln" x1="526" y1="72" x2="526" y2="82" marker-end="url(#ah4)"/>
+            <line class="ln" x1="526" y1="118" x2="526" y2="128" marker-end="url(#ah4)"/>
+            <line class="ln" x1="526" y1="164" x2="526" y2="174" marker-end="url(#ah4)"/>
+            <line class="ln-accent" x1="598" y1="193" x2="636" y2="193" marker-end="url(#ah4a)"/>
+            <rect class="box" x="638" y="167" width="122" height="52" rx="6"/><text x="699" y="189" text-anchor="middle">One result list</text><text class="sub" x="699" y="206" text-anchor="middle">to the user</text>
+          </svg>
+        </div>
+        <figcaption>The architecture behind the search. Permission filtering is the last step before results reach anyone, so a user never sees a document they can't open.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/us.png" width="1440" height="900" alt="Concept mockup of unified search results: a search for Henderson lease amendment returns 12 results from a workspace and an external repository, each tagged by source, with a note that only documents the user can open are shown, and a preview panel for the selected document.">
+        <figcaption>Concept mockup I designed in Figma for this portfolio. Results from every source sit in one list tagged by source, and a note confirms the list only shows documents the user can open. Document names and people are fictional.</figcaption>
+      </figure>
+    </section>
+
+    <section class="part">
+      <h4>Impact</h4>
+      <div class="impact">
+        <div><b>15 min → &lt;1</b><span>Document retrieval time</span></div>
+        <div><b>~25 → 0</b><span>Switching tickets a month</span></div>
+        <div><b>+3%</b><span>CSAT above baseline, recovering from a 10% dip</span></div>
+        <div><b>All</b><span>Enterprise clients on the new search</span></div>
+      </div>
+    </section>
+  </div>
+</article>
+
+<!-- 02 OpenTelemetry -->
+<article class="case" id="otel">
+  <div class="wrap">
+    <div class="case-head">
+      <div class="label n">Case study 02 · Imanage · Legal tech</div>
+      <h3>An observability migration that tripled in scope and still landed on time</h3>
+      <p class="sum">Moving 40+ microservices onto OpenTelemetry to find defects faster and cut incidents.</p>
+      <div class="shows"><b>Shows</b><span>Excellence and speed</span><span>Trust</span><span>Teamwork</span></div>
+    </div>
+    <dl class="meta">
+      <div><dt>My role</dt><dd>Product Owner, led a 7-engineer team across countries</dd></div>
+      <div><dt>Timeline</dt><dd>1.5 months</dd></div>
+      <div><dt>Scale</dt><dd>40+ microservices</dd></div>
+      <div><dt>Tech stack</dt><dd>OpenTracing → OpenTelemetry, Prometheus, Grafana, Jaeger, Kibana</dd></div>
+    </dl>
+    <div class="glance" aria-label="Case at a glance">
+      <div><b>Goal</b>Find defects faster and collect enough data for proactive alerts.</div>
+      <div><b>Constraint</b>Scope grew about 3x mid-refactor while the committed date held.</div>
+      <div><b>My call</b>Hold scope and quality, add one engineer, and ship in 3 release phases.</div>
+      <div><b>Result</b>Delivered on the committed date.</div>
+    </div>
+
+    <section class="part">
+      <h4>The problem</h4>
+      <p>Incidents on the platform took about 30 minutes to resolve, and alert coverage sat at 40%. Moving our 40+ microservices from OpenTracing to OpenTelemetry was meant to give the team the data to find defects faster and to alert on problems before customers were affected.</p>
+      <div class="callout"><b>Problem statement</b>Engineering needed richer tracing data across 40+ microservices to cut incident resolution time and catch issues before customers did, and it had a committed date to deliver it by.</div>
+      <h5>What made it hard</h5>
+      <p>Once refactoring started, the scope grew to about three times the original assessment for three reasons together: services carried far more custom spans, tags and logs than we had assessed, services with many dependents pulled more services into the migration, and everything had to stay compatible with existing backends like Kibana.</p>
+      <figure>
+        <div class="fig-box">
+          <svg viewBox="0 0 760 300" role="img" aria-label="Scope grew from the initial assessment to about three times that, driven by custom instrumentation, dependent services and backend compatibility. With one added engineer and 3 release phases grouped by service criticality and simplicity, the migration was delivered on the committed date.">
+            <defs>
+              <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+              <marker id="ah2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-accent"/></marker>
+            </defs>
+            <text class="lbl" x="0" y="14">SCOPE</text>
+            <text x="0" y="46">Initial assessment</text>
+            <rect class="bar" x="170" y="32" width="150" height="20" rx="3"/>
+            <text class="sub" x="330" y="47">1x</text>
+            <text x="0" y="86">After refactoring began</text>
+            <rect class="bar-accent" x="170" y="72" width="450" height="20" rx="3"/>
+            <text class="t-accent" x="632" y="87">~3x</text>
+            <text class="lbl" x="0" y="162">WHAT DROVE IT</text>
+            <rect class="box" x="170" y="136" width="176" height="44" rx="6"/><text x="258" y="155" text-anchor="middle">More custom spans,</text><text x="258" y="171" text-anchor="middle">tags and logs</text>
+            <rect class="box" x="356" y="136" width="176" height="44" rx="6"/><text x="444" y="155" text-anchor="middle">Services with many</text><text x="444" y="171" text-anchor="middle">dependents</text>
+            <rect class="box" x="542" y="136" width="176" height="44" rx="6"/><text x="630" y="155" text-anchor="middle">Compatibility with</text><text x="630" y="171" text-anchor="middle">backends like Kibana</text>
+            <line class="ln" x1="258" y1="136" x2="258" y2="96" marker-end="url(#ah2)"/>
+            <line class="ln" x1="444" y1="136" x2="444" y2="96" marker-end="url(#ah2)"/>
+            <line class="ln" x1="600" y1="136" x2="600" y2="96" marker-end="url(#ah2)"/>
+            <line class="dash" x1="0" y1="204" x2="760" y2="204"/>
+            <text class="lbl" x="0" y="230">RESPONSE</text>
+            <rect class="box" x="0" y="244" width="130" height="44" rx="6"/><text x="65" y="263" text-anchor="middle">+1 engineer</text><text class="sub" x="65" y="279" text-anchor="middle">approved</text>
+            <line class="ln" x1="130" y1="266" x2="160" y2="266" marker-end="url(#ah2)"/>
+            <rect class="box" x="162" y="244" width="250" height="44" rx="6"/><text x="287" y="263" text-anchor="middle">3 release phases, grouped by</text><text x="287" y="279" text-anchor="middle">service criticality and simplicity</text>
+            <line class="ln" x1="412" y1="266" x2="442" y2="266" marker-end="url(#ah2)"/>
+            <rect class="box" x="444" y="244" width="150" height="44" rx="6"/><text x="519" y="263" text-anchor="middle">Engineering, SRE</text><text x="519" y="279" text-anchor="middle">and product aligned</text>
+            <line class="ln-accent" x1="594" y1="266" x2="606" y2="266" marker-end="url(#ah2a)"/>
+            <rect class="box-strong" x="608" y="244" width="152" height="44" rx="6"/><text class="t-accent" x="684" y="263" text-anchor="middle">Delivered on the</text><text class="t-accent" x="684" y="279" text-anchor="middle">committed date</text>
+          </svg>
+        </div>
+        <figcaption>Three drivers pushed the work to about three times the first estimate. One added engineer and 3 release phases grouped by service criticality and simplicity kept the committed date.</figcaption>
+      </figure>
+    </section>
+
+    <section class="part">
+      <h4>How I approached it</h4>
+      <p>I split the services into 3 release phases by criticality and simplicity, aligned engineering, SRE and product on scope and rollout, and kept stakeholders informed through every phase while leading a 7-engineer team spread across countries.</p>
+      <div class="callout"><b>How I got buy-in</b>I made the case to my manager for the project that, given our constraints, we could hold only two of scope, resources and quality. We both agreed that adding resources was the reasonable choice, so my manager approved one more engineer.</div>
+    </section>
+
+    <section class="part">
+      <h4>Impact</h4>
+      <div class="impact">
+        <div><b>30 → 10 min</b><span>Incident resolution time</span></div>
+        <div><b>40% → 90%</b><span>Alert coverage</span></div>
+        <div><b>60%+</b><span>Alerts that led to a fix before customers were affected</span></div>
+        <div><b>$540K</b><span>And 10,000+ engineering hours saved a year</span></div>
+      </div>
+      <p class="impact-note">My team delivered the migration on the committed date even with the scope at about three times the original estimate, and the setup became the company-wide standard.</p>
+    </section>
+  </div>
+</article>
+
+<!-- 03 Seed List -->
+<article class="case" id="seed-list">
+  <div class="wrap">
+    <div class="case-head">
+      <div class="label n">Case study 03 · The Seed List · Nonprofit, Research Triangle</div>
+      <h3>AI matching for a student–startup marketplace</h3>
+      <p class="sum">A two-sided marketplace I took from zero to one as its only product lead and builder.</p>
+      <div class="shows"><b>Shows</b><span>Customer obsession</span><span>Excellence and speed</span></div>
+    </div>
+    <dl class="meta">
+      <div><dt>My role</dt><dd>Technical Product Lead, sole builder</dd></div>
+      <div><dt>Timeline</dt><dd>Jul 2025 – May 2026</dd></div>
+      <div><dt>Owned</dt><dd>Product, roadmap, business development, payments</dd></div>
+      <div><dt>Tech stack</dt><dd>Claude API, Make.com, HubSpot, Figma</dd></div>
+    </dl>
+    <div class="glance" aria-label="Case at a glance">
+      <div><b>Problem</b>Matching students to startups ran on free-text intake forms and ad-hoc spreadsheets.</div>
+      <div><b>Constraint</b>No AI match could reach a student or startup without my approval.</div>
+      <div><b>My call</b>Structure the data, let the Claude API propose matches with guardrails, and measure quality on a test set.</div>
+      <div><b>Result</b>93% precision on a 30-posting test set.</div>
+    </div>
+
+    <section class="part">
+      <h4>The problem</h4>
+      <p>The Seed List is a nonprofit in the Research Triangle area that connects students with startups, so it serves two groups of users at once. Both sides came in through free-text intake forms, and matching them meant reading those forms and working through ad-hoc spreadsheets by hand, which took 10+ minutes for every startup posting.</p>
+      <div class="callout"><b>Problem statement</b>Matching depended on reading unstructured forms and spreadsheets by hand, which cost 10+ minutes of work for every startup posting.</div>
+    </section>
+
+    <section class="part">
+      <h4>How I approached it</h4>
+      <p>I prototyped every part of the product in Figma and replaced the spreadsheets with a structured data schema. I then built the workflow: HubSpot forms from both sides go through Make.com to a Claude API step that pulls the fields it needs out of free text and proposes matches with guardrails, every match waits for my approval, and approved matches trigger outreach to both sides and are written back to HubSpot.</p>
+      <figure>
+        <div class="fig-box">
+          <svg viewBox="0 0 760 200" role="img" aria-label="Student and startup HubSpot forms flow into a Make.com workflow: field extraction and matching with the Claude API, then my sign-off on each match, then outreach to both sides and a write-back to HubSpot.">
+            <defs>
+              <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+              <marker id="ah3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-accent"/></marker>
+            </defs>
+            <rect class="box" x="0" y="44" width="120" height="44" rx="6"/><text x="60" y="63" text-anchor="middle">Student form</text><text class="sub" x="60" y="79" text-anchor="middle">HubSpot</text>
+            <rect class="box" x="0" y="112" width="120" height="44" rx="6"/><text x="60" y="131" text-anchor="middle">Startup form</text><text class="sub" x="60" y="147" text-anchor="middle">HubSpot</text>
+            <rect class="dash" x="150" y="16" width="610" height="168" rx="10"/>
+            <text class="lbl" x="166" y="36">MAKE.COM WORKFLOW</text>
+            <path class="ln" d="M120,66 C146,66 150,100 178,100" marker-end="url(#ah3)"/>
+            <path class="ln" d="M120,134 C146,134 150,100 178,100" marker-end="url(#ah3)"/>
+            <rect class="box" x="180" y="74" width="136" height="52" rx="6"/><text x="248" y="96" text-anchor="middle">Extract fields</text><text class="sub" x="248" y="113" text-anchor="middle">Claude API</text>
+            <line class="ln" x1="316" y1="100" x2="350" y2="100" marker-end="url(#ah3)"/>
+            <rect class="box" x="352" y="74" width="136" height="52" rx="6"/><text x="420" y="96" text-anchor="middle">Propose match</text><text class="sub" x="420" y="113" text-anchor="middle">with guardrails</text>
+            <line class="ln-accent" x1="488" y1="100" x2="522" y2="100" marker-end="url(#ah3a)"/>
+            <rect class="box-strong" x="524" y="74" width="112" height="52" rx="6"/><text class="t-accent" x="580" y="96" text-anchor="middle">My sign-off</text><text class="sub" x="580" y="113" text-anchor="middle">on each match</text>
+            <line class="ln" x1="636" y1="100" x2="656" y2="100" marker-end="url(#ah3)"/>
+            <rect class="box" x="658" y="58" width="94" height="40" rx="6"/><text x="705" y="82" text-anchor="middle">Outreach</text>
+            <rect class="box" x="658" y="110" width="94" height="40" rx="6"/><text x="705" y="128" text-anchor="middle">Write back</text><text class="sub" x="705" y="142" text-anchor="middle">HubSpot</text>
+          </svg>
+        </div>
+        <figcaption>Nothing reaches a student or startup until I approve the match.</figcaption>
+      </figure>
+    </section>
+
+    <section class="part">
+      <h4>What shipped</h4>
+      <figure class="shot" style="margin-top:0">
+        <div class="shot-pair">
+          <img class="phone" src="img/intake.png" width="390" height="844" alt="Concept mockup of the student intake form on mobile, with skills pulled from an uploaded resume shown as editable chips.">
+          <img src="img/review.png" width="1440" height="900" alt="Concept mockup of the match review screen: a queue of six proposed matches, the student and startup fields the AI extracted, the reason for the match, guardrail checks, and an approve button.">
+        </div>
+        <figcaption>Concept mockups I designed in Figma for this portfolio: the student intake form, where skills pulled from a resume can be edited, and the review screen where I sign off on each match. Names are fictional.</figcaption>
+      </figure>
+      <h5>How I tested it</h5>
+      <p>I built a 30-posting test set, reviewed the matches by hand, and tracked wrong matches separately from missed matches. On that set the workflow got 2 matches wrong and missed 3 good ones.</p>
+      <figure>
+        <div class="fig-box">
+          <svg viewBox="0 0 760 116" role="img" aria-label="Of 30 matches the workflow made, 28 were right and 2 were wrong. It missed 3 good matches. That is about 93 percent precision and 90 percent recall.">
+            <text class="lbl" x="0" y="14">MATCHES THE WORKFLOW MADE · 30</text>
+            <g>
+              <circle class="dot-ok" cx="9" cy="38" r="8"/><circle class="dot-ok" cx="29" cy="38" r="8"/><circle class="dot-ok" cx="49" cy="38" r="8"/><circle class="dot-ok" cx="69" cy="38" r="8"/><circle class="dot-ok" cx="89" cy="38" r="8"/>
+              <circle class="dot-ok" cx="109" cy="38" r="8"/><circle class="dot-ok" cx="129" cy="38" r="8"/><circle class="dot-ok" cx="149" cy="38" r="8"/><circle class="dot-ok" cx="169" cy="38" r="8"/><circle class="dot-ok" cx="189" cy="38" r="8"/>
+              <circle class="dot-ok" cx="209" cy="38" r="8"/><circle class="dot-ok" cx="229" cy="38" r="8"/><circle class="dot-ok" cx="249" cy="38" r="8"/><circle class="dot-ok" cx="269" cy="38" r="8"/><circle class="dot-ok" cx="289" cy="38" r="8"/>
+              <circle class="dot-ok" cx="309" cy="38" r="8"/><circle class="dot-ok" cx="329" cy="38" r="8"/><circle class="dot-ok" cx="349" cy="38" r="8"/><circle class="dot-ok" cx="369" cy="38" r="8"/><circle class="dot-ok" cx="389" cy="38" r="8"/>
+              <circle class="dot-ok" cx="409" cy="38" r="8"/><circle class="dot-ok" cx="429" cy="38" r="8"/><circle class="dot-ok" cx="449" cy="38" r="8"/><circle class="dot-ok" cx="469" cy="38" r="8"/><circle class="dot-ok" cx="489" cy="38" r="8"/>
+              <circle class="dot-ok" cx="509" cy="38" r="8"/><circle class="dot-ok" cx="529" cy="38" r="8"/><circle class="dot-ok" cx="549" cy="38" r="8"/>
+              <circle class="dot-bad" cx="569" cy="38" r="8"/><line class="x-bad" x1="564" y1="33" x2="574" y2="43"/><line class="x-bad" x1="574" y1="33" x2="564" y2="43"/>
+              <circle class="dot-bad" cx="589" cy="38" r="8"/><line class="x-bad" x1="584" y1="33" x2="594" y2="43"/><line class="x-bad" x1="594" y1="33" x2="584" y2="43"/>
+            </g>
+            <text x="612" y="42">28 right · 2 wrong</text>
+            <text class="lbl" x="0" y="80">GOOD MATCHES IT MISSED · 3</text>
+            <circle class="dot-miss" cx="9" cy="102" r="8"/><circle class="dot-miss" cx="29" cy="102" r="8"/><circle class="dot-miss" cx="49" cy="102" r="8"/>
+            <text x="70" y="106">missed</text>
+          </svg>
+        </div>
+      </figure>
+    </section>
+
+    <section class="part">
+      <h4>Impact</h4>
+      <div class="impact">
+        <div><b>93%</b><span>Precision, 28 of 30 matches right</span></div>
+        <div><b>90%</b><span>Recall, 28 of 31 good matches found</span></div>
+        <div><b>10+ min</b><span>Manual matching saved per startup posting</span></div>
+        <div><b>3x</b><span>Startup partners in 10 months</span></div>
+      </div>
+    </section>
+  </div>
+</article>
+
+<!-- 04 Arkema -->
+<article class="case" id="arkema">
+  <div class="wrap">
+    <div class="case-head">
+      <div class="label n">Case study 04 · Arkema · Building materials</div>
+      <h3>Finding why revenue fell when the answer was spread across three data sources</h3>
+      <p class="sum">A business shrinking in a growing market, and a fix that couldn't use new hires or price cuts.</p>
+      <div class="shows"><b>Shows</b><span>Customer obsession</span><span>Trust</span><span>Mission first</span></div>
+    </div>
+    <dl class="meta">
+      <div><dt>My role</dt><dd>MBA research workstream lead, then Product and Analytics intern</dd></div>
+      <div><dt>Timeline</dt><dd>Dec 2023 – Aug 2024</dd></div>
+      <div><dt>Business</dt><dd>N. American architectural coatings, €2.46B</dd></div>
+      <div><dt>Tech stack</dt><dd>Python (regression), Salesforce, Qualtrics, Excel</dd></div>
+    </dl>
+    <div class="glance" aria-label="Case at a glance">
+      <div><b>Problem</b>Revenue fell 2% while the market grew 1%, a €50M gap.</div>
+      <div><b>Constraint</b>Reach +1% in 12 months with no added headcount and no price cuts.</div>
+      <div><b>My call</b>Rebuild the field KPIs around revenue and prove them in a pilot before rollout.</div>
+      <div><b>Result</b>Contributed to a swing from −2% to +1.5%.</div>
+    </div>
+
+    <section class="part">
+      <h4>The problem</h4>
+      <p>Arkema's North American architectural coatings business, a €2.46B line, saw revenue fall 2% while its market grew 1%, a €50M gap. Leadership set a target of +1% within 12 months with no added headcount and no price cuts, and no single system explained what was going wrong: the answer was split across CRM records, ERP data and regional spreadsheets.</p>
+      <div class="callout"><b>Problem statement</b>The business was losing share in a growing market and had to change how its field sales team worked to recover within 12 months, using only the people and prices it already had.</div>
+      <h5>Where I came in</h5>
+      <p>I first worked with Arkema on an MBA consulting project, where I led the market research workstream on a 7-person team: a 37-question survey with 187 responses, 14 stakeholder interviews across 5 parts of the value chain and a competitive matrix. Arkema adopted our go-to-market recommendations, we presented the work at the 2024 International Builders' Show in Las Vegas, and Arkema then brought me back as an intern to put it into practice.</p>
+    </section>
+
+    <section class="part">
+      <h4>How I approached it</h4>
+      <p>I combined 3 years of CRM and ERP data with regional spreadsheets, ran a regression in Python and interviewed 25 stakeholders. The real issue was that the field KPIs the sales team tracked weren't contributing to the north star, which was revenue.</p>
+      <figure>
+        <div class="fig-box">
+          <svg viewBox="0 0 760 170" role="img" aria-label="Two findings. The lowest-margin product line took 75 percent of sales effort but brought in 25 percent of revenue. Leads contacted within 48 hours brought in three times the revenue of leads contacted later.">
+            <text class="lbl" x="0" y="14">LOWEST-MARGIN LINE (5–10% MARGIN)</text>
+            <text x="0" y="52">Share of sales effort</text>
+            <rect class="bar" x="150" y="38" width="200" height="20" rx="3"/>
+            <rect class="bar-accent" x="150" y="38" width="150" height="20" rx="3"/>
+            <text class="t-accent" x="306" y="53">75%</text>
+            <text x="0" y="92">Share of revenue</text>
+            <rect class="bar" x="150" y="78" width="200" height="20" rx="3"/>
+            <rect class="bar-accent" x="150" y="78" width="50" height="20" rx="3" style="opacity:.55"/>
+            <text x="206" y="93">25%</text>
+            <text class="sub" x="150" y="126">0%</text><text class="sub" x="350" y="126" text-anchor="end">100%</text>
+            <line class="dash" x1="392" y1="10" x2="392" y2="160"/>
+            <text class="lbl" x="420" y="14">REVENUE FROM LEADS, BY RESPONSE TIME</text>
+            <text x="420" y="52">Within 48 hours</text>
+            <rect class="bar-accent" x="540" y="38" width="180" height="20" rx="3"/>
+            <text class="t-accent" x="726" y="53">3x</text>
+            <text x="420" y="92">Later</text>
+            <rect class="bar" x="540" y="78" width="60" height="20" rx="3"/>
+            <text x="606" y="93">1x</text>
+            <text x="420" y="140">Relationship visits also showed</text>
+            <text x="420" y="157">diminishing returns after 3 years.</text>
+          </svg>
+        </div>
+        <figcaption>Three findings from the combined data. Most sales effort went to the line that earned the least, fast lead follow-up mattered more than anything else, and long-running relationship visits stopped paying off.</figcaption>
+      </figure>
+      <p style="margin-top:28px">I built a KPI cascade that turned the executive revenue target into actions for the field, then led a 6-week pilot of the new field KPIs with 6 sales reps.</p>
+      <div class="callout"><b>How I got buy-in</b>The reps and their managers were resistant to change, so I offered the new KPIs as a pilot. If the results didn't hold up, they didn't have to follow my plan or metrics, and if they did, they'd have a clear reason to. I picked the 6 reps who were focusing most on relationships with existing customers and selling the lowest-margin items.</div>
+    </section>
+
+    <section class="part">
+      <h4>What shipped</h4>
+      <p>After the pilot I built the Salesforce KPI dashboard that executives, sales and marketing used for target-setting and sales reviews, along with training material for the team.</p>
+      <figure>
+        <div class="fig-box">
+          <svg viewBox="0 0 760 92" role="img" aria-label="From the executive revenue target to a KPI cascade, a six-week pilot with six reps, and rollout through a Salesforce dashboard and training.">
+            <defs><marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+            <marker id="ah5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-accent"/></marker></defs>
+            <rect class="box" x="0" y="20" width="160" height="52" rx="6"/><text x="80" y="42" text-anchor="middle">Executive target</text><text class="sub" x="80" y="59" text-anchor="middle">−2% → +1% revenue</text>
+            <line class="ln" x1="160" y1="46" x2="192" y2="46" marker-end="url(#ah5)"/>
+            <rect class="box" x="194" y="20" width="170" height="52" rx="6"/><text x="279" y="42" text-anchor="middle">KPI cascade</text><text class="sub" x="279" y="59" text-anchor="middle">target → field actions</text>
+            <line class="ln" x1="364" y1="46" x2="396" y2="46" marker-end="url(#ah5)"/>
+            <rect class="box-strong" x="398" y="20" width="170" height="52" rx="6"/><text class="t-accent" x="483" y="42" text-anchor="middle">Pilot I led</text><text class="sub" x="483" y="59" text-anchor="middle">6 weeks · 6 reps</text>
+            <line class="ln-accent" x1="568" y1="46" x2="590" y2="46" marker-end="url(#ah5a)"/>
+            <rect class="box" x="592" y="20" width="168" height="52" rx="6"/><text x="676" y="42" text-anchor="middle">Rollout</text><text class="sub" x="676" y="59" text-anchor="middle">Salesforce dashboard</text>
+          </svg>
+        </div>
+        <figcaption>I proved the new KPIs with a small group of reps before asking the wider team to change how they worked.</figcaption>
+      </figure>
+    </section>
+
+    <section class="part">
+      <h4>Impact</h4>
+      <div class="impact">
+        <div><b>−2% → +1.5%</b><span>Revenue growth in 12 months that my work contributed to</span></div>
+        <div><b>€85M</b><span>Improvement, 13% above the €75M target</span></div>
+        <div><b>15% → 47%</b><span>Lead acceptance during the pilot</span></div>
+        <div><b>€1.2M</b><span>Technical deal closed by a pilot rep</span></div>
+      </div>
+    </section>
+  </div>
+</article>
+
+<section class="section" id="leadership">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Leading without authority</h2>
+      <p>Some of my biggest changes came from changing how other people worked when I wasn't their manager. The Arkema pilot and the OpenTelemetry staffing call above are two more examples.</p>
+    </div>
+    <div class="quad">
+      <article class="card" id="lead-gates" data-values="quality buyin team" data-title="Getting a team to adopt pre-merge quality gates">
+        <div class="where">Oracle · Higher-ed software</div>
+        <h3>Getting a team to adopt pre-merge quality gates</h3>
+        <div class="shows"><b>Shows</b><span>Excellence and speed</span><span>Trust</span><span>Teamwork</span></div>
+        <p>I traced missed deadlines to untested merges that QA only caught after merging, which reopened stories and blocked other teams. I added code-coverage and functional-test gates and isolation testing with mock data in Jenkins, so code could only merge once its unit and functional tests passed a set threshold.</p>
+        <div class="callout"><b>How I got buy-in</b>Engineers pushed back, because their code now had to pass the tests before it could merge. I showed them how many user stories QA had reopened for missing test requirements, and how those merges later broke the functional test flows so no one else could merge their stories, and the team adopted the gates.</div>
+        <div class="res"><b>Result</b>4+ features delivered on time, unit test coverage from 34% to 92% and functional pass rate from 40% to 85%.</div>
+      </article>
+      <article class="card" id="lead-security" data-values="buyin goals" data-title="Closing a security gap I wasn't assigned to">
+        <div class="where">Imanage · Product Owner</div>
+        <h3>Closing a security gap I wasn't assigned to</h3>
+        <div class="shows"><b>Shows</b><span>Trust</span><span>Mission first</span></div>
+        <p>I found that the search backend, Solr, had no authentication, so anyone could reach and change privileged legal data. I added authentication and authorization with OAuth2 and JWT, role-based access control through ZooKeeper, and SSL/TLS encryption and certificates on Solr and ZooKeeper.</p>
+        <div class="callout"><b>How I got buy-in</b>I raised it with my manager and had to make the case for prioritizing it. My argument was that as we scaled up, closing the gap was only getting more important.</div>
+        <div class="res"><b>Result</b>Privileged legal data in the search backend now required authentication and the right role to reach.</div>
+      </article>
+      <article class="card" id="lead-servers" data-values="buyin goals" data-title="Getting teams to accept servers that switch off">
+        <div class="where">Cyware · Product Owner</div>
+        <h3>Getting teams to accept servers that switch off</h3>
+        <div class="shows"><b>Shows</b><span>Trust</span><span>Mission first</span></div>
+        <p>A 45-day usage analysis showed 25 on-demand EC2 instances sitting idle for about 5,600 hours a year. I set up AWS Instance Scheduler with office-hours tags, moved testing workloads to spot instances, and wrote documentation and ran a workshop on overriding the schedule.</p>
+        <div class="callout"><b>How I got buy-in</b>I pitched the cost-benefit case to my manager first, with about $3,750 to implement and payback in under 2 months. Teams worried that some servers couldn't be switched off at those times, or at all, so I tagged services so only the ones that could safely go off did, and anyone could still turn an instance back on manually.</div>
+        <div class="res"><b>Result</b>About $35K a year saved, which freed budget for 3+ product features.</div>
+      </article>
+      <article class="card" id="lead-playbook" data-values="team" data-title="Building the company's first onboarding playbook">
+        <div class="where">Cyware · Product Owner</div>
+        <h3>Building the company's first onboarding playbook</h3>
+        <div class="shows"><b>Shows</b><span>Teamwork</span></div>
+        <p>Cyware had no onboarding, architecture docs, coding standards or known-issue guides. Reviewing junior engineers' code, I kept seeing review comments, build failures and post-merge fixes, so I built the first onboarding and code review playbook and mentored new hires through it.</p>
+        <div class="callout"><b>Initiative</b>No one needed persuading. I saw the gap, took it on myself and used it with every new hire I mentored.</div>
+        <div class="res"><b>Result</b>New hire training time down 50% and rework down 30%.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How I work</h2>
+      <p>The same three moves show up in every project above, whatever the industry.</p>
+    </div>
+    <div class="how">
+      <div>
+        <span class="step">01 · Find it</span>
+        <h3>Start with the customer and the data</h3>
+        <p>Customer calls, support tickets, CSAT, surveys, stakeholder interviews and messy CRM and ERP data show me what's going wrong and how often it happens.</p>
+      </div>
+      <div>
+        <span class="step">02 · Weigh it</span>
+        <h3>Make the trade-off explicit</h3>
+        <p>Build vs. integrate vs. educate at Imanage, scope vs. resources vs. quality on the OpenTelemetry migration, and cost vs. payback at Cyware.</p>
+      </div>
+      <div>
+        <span class="step">03 · Ship it</span>
+        <h3>Prototype, test, then release in stages</h3>
+        <p>Figma prototypes before code, test sets with precision and recall for AI features, pilots before rollout, and phased releases.</p>
+      </div>
+    </div>
+
+    <div class="range-head">
+      <h3>Six industries since 2018</h3>
+      <p>Each move meant learning a new domain quickly enough to change how the work got done.</p>
+    </div>
+    <figure style="margin-top:20px">
+      <div class="fig-box">
+        <svg viewBox="0 0 760 298" role="img" aria-label="Career timeline from 2018 to 2026: Oracle in higher-education software from July 2018 to August 2021, Cyware in cybersecurity from August to November 2021, Imanage in legal tech from April 2022 to June 2023, the UNC Kenan-Flagler MBA from August 2023 to May 2025 with the Arkema project and internship in building materials in 2024, The Seed List startup marketplace from July 2025 to May 2026, and Redefined Corp in IT staffing from June 2026 to now.">
+          <g class="sub">
+            <text x="180" y="14" text-anchor="middle">2018</text><text x="244" y="14" text-anchor="middle">2019</text><text x="308" y="14" text-anchor="middle">2020</text><text x="372" y="14" text-anchor="middle">2021</text><text x="436" y="14" text-anchor="middle">2022</text><text x="500" y="14" text-anchor="middle">2023</text><text x="564" y="14" text-anchor="middle">2024</text><text x="628" y="14" text-anchor="middle">2025</text><text x="692" y="14" text-anchor="middle">2026</text>
+          </g>
+          <g class="grid">
+            <line x1="180" y1="22" x2="180" y2="292"/><line x1="244" y1="22" x2="244" y2="292"/><line x1="308" y1="22" x2="308" y2="292"/><line x1="372" y1="22" x2="372" y2="292"/><line x1="436" y1="22" x2="436" y2="292"/><line x1="500" y1="22" x2="500" y2="292"/><line x1="564" y1="22" x2="564" y2="292"/><line x1="628" y1="22" x2="628" y2="292"/><line x1="692" y1="22" x2="692" y2="292"/><line x1="756" y1="22" x2="756" y2="292"/>
+          </g>
+          <text x="0" y="50">Oracle</text><text class="sub" x="0" y="64">Higher-ed software</text>
+          <rect class="bar-accent" x="212" y="40" width="197" height="18" rx="3"/>
+          <text x="0" y="88">Cyware</text><text class="sub" x="0" y="102">Cybersecurity</text>
+          <rect class="bar-accent" x="409" y="78" width="19" height="18" rx="3"/>
+          <text x="0" y="126">Imanage</text><text class="sub" x="0" y="140">Legal tech</text>
+          <rect class="bar-accent" x="452" y="116" width="75" height="18" rx="3"/>
+          <text x="0" y="164">UNC Kenan-Flagler</text><text class="sub" x="0" y="178">MBA · HEC Paris exchange</text>
+          <rect class="bar" x="537" y="154" width="112" height="18" rx="3"/>
+          <text x="0" y="202">Arkema</text><text class="sub" x="0" y="216">Building materials</text>
+          <rect class="bar-accent" x="559" y="192" width="26" height="18" rx="3"/><rect class="bar-accent" x="591" y="192" width="13" height="18" rx="3"/>
+          <text x="0" y="240">The Seed List</text><text class="sub" x="0" y="254">Startup marketplace</text>
+          <rect class="bar-accent" x="660" y="230" width="53" height="18" rx="3"/>
+          <text x="0" y="276">Redefined Corp</text><text class="sub" x="0" y="290">IT staffing</text>
+          <rect class="bar-accent" x="719" y="266" width="28" height="18" rx="3"/>
+        </svg>
+      </div>
+      <figcaption>Each bar spans my actual dates. The MBA bar is lighter because it was school, with the Arkema consulting project and internship running inside it.</figcaption>
+    </figure>
+    <div class="learned">
+      <div><b>Oracle · Higher-ed software</b><p>University data migrations, accessibility standards and customer calls with universities deciding whether to move to the cloud.</p></div>
+      <div><b>Cyware · Cybersecurity</b><p>Threat intelligence frameworks (STIX/TAXII, MITRE ATT&amp;CK) and how bank and enterprise security teams use them, within a four-month role.</p></div>
+      <div><b>Imanage · Legal tech</b><p>Enterprise search, document permissions for legal clients and observability across 40+ microservices.</p></div>
+      <div><b>MBA and Arkema · Building materials</b><p>Survey design, B2B coatings markets, regression on CRM and ERP data, and Salesforce.</p></div>
+      <div><b>The Seed List · Startup marketplace</b><p>Running a two-sided marketplace as the only product lead, with Figma, HubSpot, Make.com and the Claude API.</p></div>
+      <div><b>Redefined Corp · IT staffing</b><p>Staffing economics (bill rates, pay rates, utilization), Power BI and Power Automate.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk about the problem you're hiring for.</h2>
+    <div class="links">
+      <a href="mailto:pranavimakkapati1997@gmail.com">pranavimakkapati1997@gmail.com</a>
+      <a href="https://www.linkedin.com/in/makkapati-pranavi">linkedin.com/in/makkapati-pranavi</a>
+      <span class="sm">Open to relocating anywhere in the US for the right opportunity</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var chips=document.querySelectorAll('.vchip'), out=document.getElementById('vwhere');
+  var items=document.querySelectorAll('[data-values]');
+  function show(v){
+    var links=[];
+    items.forEach(function(el){
+      var on=v && el.getAttribute('data-values').split(' ').indexOf(v)>-1;
+      el.classList.toggle('lit', !!on);
+      if(on){ var href=el.tagName==='A'?el.getAttribute('href'):'#'+el.id; links.push('<a href="'+href+'">'+el.getAttribute('data-title')+'</a>'); }
+    });
+    out.innerHTML = v ? 'Shown in: '+links.join(', ') : '';
+  }
+  chips.forEach(function(c){ c.addEventListener('click',function(){
+    var on=c.getAttribute('aria-pressed')!=='true';
+    chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    if(on) c.setAttribute('aria-pressed','true');
+    show(on ? c.getAttribute('data-v') : null);
+  }); });
+})();
+</script>
+</body>
+</html>
